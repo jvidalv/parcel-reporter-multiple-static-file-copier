@@ -1,29 +1,45 @@
 {
   "name": "parcel-reporter-multiple-static-file-copier",
-  "version": "1.0.5",
-  "description": "Parcel v2 plugin. Enables the copy of multiple static files and folders into the specified folder on build success.",
-  "main": "index.js",
-  "author": "Josep Vidal <josepvidalvidal@gmail.com>",
-  "license": "MIT",
-  "keywords": ["parcel", "plugin", "copier", "static"],
+  "version": "2.0.0",
+  "description": "Parcel v2 reporter plugin that copies multiple static files and folders into the specified destinations after a successful build.",
+  "keywords": [
+    "parcel",
+    "parcel-plugin",
+    "parcel-reporter",
+    "copy",
+    "static"
+  ],
+  "homepage": "https://github.com/jvidalv/parcel-reporter-multiple-static-file-copier#readme",
+  "bugs": "https://github.com/jvidalv/parcel-reporter-multiple-static-file-copier/issues",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/jvidalv/parcel-reporter-multiple-static-file-copier.git"
+    "url": "git+https://github.com/jvidalv/parcel-reporter-multiple-static-file-copier.git"
   },
-  "engines": {
-    "parcel": "^2.0.0-beta.1"
+  "license": "MIT",
+  "author": "Josep Vidal <josepvidalvidal@gmail.com>",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test",
+    "prepublishOnly": "npm run typecheck && npm test"
   },
   "dependencies": {
-    "@parcel/plugin": "nightly",
-    "fs-extra": "^9.1.0"
+    "@parcel/plugin": "^2.16.4"
   },
   "devDependencies": {
-    "@commitlint/cli": "^12.1.1",
-    "@commitlint/config-conventional": "^12.1.1",
-    "@parcel/types": "nightly",
-    "@types/node": "^14.14.28",
-    "eslint": "^7.24.0",
-    "husky": "^6.0.0",
-    "prettier": "^2.2.1"
+    "@types/node": "^24.0.0",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=20",
+    "parcel": "^2.0.0"
   }
 }
